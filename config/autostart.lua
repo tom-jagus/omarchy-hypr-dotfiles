@@ -15,6 +15,10 @@ local config_dir = assert(config_file:match("^(.*)/"), "Load autostart.lua using
 local browser_script = config_dir .. "/scripts/launch-or-focus-browser"
 o.launch_on_start("bash " .. o.shell_quote(browser_script))
 
+-- Apply the saved camera baseline for cameras present at startup.
+local camera_script = config_dir .. "/scripts/camera-settings"
+o.launch_on_start("bash " .. o.shell_quote(camera_script))
+
 -- Communication. Signal's launcher already implements launch-or-focus.
 o.launch_on_start("omarchy launch signal")
 

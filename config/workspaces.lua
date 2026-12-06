@@ -63,7 +63,7 @@ place_window(5, { initial_title = "x\\.com.*" })
 -- 6: Communication.
 -- Verify new apps' classes with `hyprctl clients -j` when they are running.
 place_window(6, { class = "signal" })
-place_window(6, { class = "discord" })
+place_window(6, { class = ".*discord.com.*" })
 place_window(6, { class = "(?i)whatsapp" })
 place_window(6, { initial_class = ".*whatsapp\\.com.*" })
 place_window(6, { class = "(?i)(proton-meet|proton meet|me\\.proton\\.Meet)" })

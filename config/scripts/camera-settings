@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+# Apply the camera settings captured in stream-studio/camera-settings-snapshot.md.
+# Camera-specific paths prevent accidentally configuring another video device.
+status=0
+
+apply_camera() {
+  local device=$1
+  local controls=$2
+
+  if [[ ! -e $device ]]; then
+    printf 'Camera not available: %s\n' "$device" >&2
+    return 1
+  fi
+
+  # Enable manual controls before setting their values.
+  v4l2-ctl -d "$device" -c white_balance_automatic=0 || return 1
+  v4l2-ctl -d "$device" -c auto_exposure=1 || return 1
+  v4l2-ctl -d "$device" -c "$controls"
+}
+
+overhead=/dev/v4l/by-id/usb-EMEET_EMEET_SmartCam_C950_4K_A260131000702051-video-index0
+face=/dev/v4l/by-id/usb-EMEET_EMEET_SmartCam_S600_A260131001100291-video-index0
+
+apply_camera "$overhead" 'white_balance_temperature=3900,exposure_time_absolute=200,gain=28,brightness=0,contrast=57,saturation=65,hue=5,gamma=180,power_line_frequency=1,sharpness=32,backlight_compensation=0,focus_automatic_continuous=1,zoom_absolute=0' || status=1
+apply_camera "$face" 'white_balance_temperature=3500,exposure_time_absolute=200,gain=40,brightness=122,contrast=128,saturation=128,hue=128,gamma=50,power_line_frequency=1,sharpness=128,backlight_compensation=1,focus_automatic_continuous=1,zoom_absolute=100' || status=1
+
+exit "$status"

@@ -41,14 +41,12 @@ bind("SUPER + SHIFT + G", "Signal", { omarchy = "signal" })
 bind("SUPER + SHIFT + SLASH", "Proton Pass",
   { launch = "proton-pass", focus = "^(proton-pass|Proton Pass)$" })
 
--- Keep native ChatGPT and the browser-hosted ChatGPT independent.
 bind("SUPER + SHIFT + A", "Omarchy Agent", "bash " .. o.shell_quote(agent_script))
--- Native ChatGPT is optional; the webapp remains available independently.
+-- Native ChatGPT is optional.
 if o.cmd_present("chatgpt") then
   bind("SUPER + SHIFT + CTRL + A", "ChatGPT app", { launch = "chatgpt", focus = "^chatgpt$" })
 end
-bind("SUPER + SHIFT + ALT + A", "ChatGPT webapp",
-  "omarchy launch or focus webapp " .. o.shell_quote("^.*-chatgpt\\.com__.*$") .. " https://chatgpt.com")
+bind("SUPER + SHIFT + ALT + A", "ChatGPT app", { launch = "chatgpt", focus = "^chatgpt$" })
 
 bind("SUPER + SHIFT + C", "Calendar", { webapp = "https://calendar.proton.me", focus = true })
 bind("SUPER + SHIFT + E", "Mail", { webapp = "https://mail.proton.me", focus = true })
@@ -64,3 +62,14 @@ bind("SUPER + SHIFT + K", "Toggle stream keys",
   "bash " .. o.shell_quote(config_dir .. "/scripts/streaming-control") .. " toggle")
 bind("SUPER + SHIFT + S", "Toggle streaming layout",
   dofile(config_dir .. "/scripts/toggle-streaming-layout.lua"))
+
+-- Streaming - Scene switching
+o.bind("CTRL + ALT + SHIFT + F12", "OBS Privacy", [[obs-scene-switch "PRIVACY"]])
+o.bind("CTRL + ALT + SHIFT + F11", "OBS Work", [[obs-scene-switch "WORK - Face: ON, Desk: ON"]])
+o.bind("CTRL + ALT + SHIFT + F10", "OBS Work", [[obs-scene-switch "WORK - Face: ON, Desk: off"]])
+o.bind("CTRL + ALT + SHIFT + F9", "OBS Work", [[obs-scene-switch "WORK - Face: off, Desk: ON"]])
+o.bind("CTRL + ALT + SHIFT + F8", "OBS Work", [[obs-scene-switch "WORK - Face: off, Desk: off"]])
+o.bind("CTRL + ALT + SHIFT + F7", "OBS Work", [[obs-scene-switch "TALK - Face + chat"]])
+o.bind("CTRL + ALT + SHIFT + F6", "OBS Work", [[obs-scene-switch "TALK - Face"]])
+o.bind("CTRL + ALT + SHIFT + F5", "OBS Work", [[obs-scene-switch "TALK - Desk + Face"]])
+o.bind("CTRL + ALT + SHIFT + F4", "OBS Work", [[obs-scene-switch "TALK - Desk"]])
