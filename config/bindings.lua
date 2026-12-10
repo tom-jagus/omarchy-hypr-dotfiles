@@ -65,11 +65,15 @@ bind("SUPER + SHIFT + S", "Toggle streaming layout",
 
 -- Streaming - Scene switching
 o.bind("CTRL + ALT + SHIFT + F12", "OBS Privacy", [[obs-scene-switch "PRIVACY"]])
-o.bind("CTRL + ALT + SHIFT + F11", "OBS Work", [[obs-scene-switch "WORK - Face: ON, Desk: ON"]])
-o.bind("CTRL + ALT + SHIFT + F10", "OBS Work", [[obs-scene-switch "WORK - Face: ON, Desk: off"]])
-o.bind("CTRL + ALT + SHIFT + F9", "OBS Work", [[obs-scene-switch "WORK - Face: off, Desk: ON"]])
-o.bind("CTRL + ALT + SHIFT + F8", "OBS Work", [[obs-scene-switch "WORK - Face: off, Desk: off"]])
-o.bind("CTRL + ALT + SHIFT + F7", "OBS Work", [[obs-scene-switch "TALK - Face + chat"]])
-o.bind("CTRL + ALT + SHIFT + F6", "OBS Work", [[obs-scene-switch "TALK - Face"]])
-o.bind("CTRL + ALT + SHIFT + F5", "OBS Work", [[obs-scene-switch "TALK - Desk + Face"]])
-o.bind("CTRL + ALT + SHIFT + F4", "OBS Work", [[obs-scene-switch "TALK - Desk"]])
+o.bind("CTRL + ALT + SHIFT + F11", "OBS toggle face camera",
+  [[bash -c 'source "$HOME/.local/share/stream-studio/obs-connection" && "$HOME/.local/bin/obs-cmd" scene-item toggle "CAM - Face composition" "EMEET S600" && "$HOME/.local/bin/obs-cmd" scene-item toggle "DESK" "CAM - Face composition"']])
+o.bind("CTRL + ALT + SHIFT + F10", "OBS toggle desk camera",
+  [[bash -c 'source "$HOME/.local/share/stream-studio/obs-connection" && "$HOME/.local/bin/obs-cmd" scene-item toggle "CAM - Desk composition" "EMEET C950"']])
+o.bind("CTRL + ALT + SHIFT + F9", "OBS toggle talk chat",
+  [[bash -c 'source "$HOME/.local/share/stream-studio/obs-connection" && "$HOME/.local/bin/obs-cmd" scene-item toggle "TALK" "talk_live_chat"']])
+o.bind("CTRL + ALT + SHIFT + F8", "OBS Talk", [[obs-scene-switch "TALK"]])
+o.bind("CTRL + ALT + SHIFT + F7", "OBS Work", [[obs-scene-switch "WORK"]])
+o.bind("CTRL + ALT + SHIFT + F6", "OBS Desk", [[obs-scene-switch "DESK"]])
+o.bind("CTRL + ALT + SHIFT + F5", "OBS Intro: Beyond the screen", [[obs-scene-switch "INTRO - Beyond the screen"]])
+o.bind("CTRL + ALT + SHIFT + F4", "OBS Intro: Digital workshop", [[obs-scene-switch "INTRO - Digital workshop"]])
+o.bind("CTRL + ALT + SHIFT + F3", "OBS Intro: The thought process", [[obs-scene-switch "INTRO - The thought process"]])

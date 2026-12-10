@@ -28,6 +28,9 @@ case "$1" in
           notify-send -u critical "Stream preview: enabling failed" "$output"
           exit 1
         fi
+        # Best effort: unavailable or busy cameras must not block OBS startup.
+        bash "$(dirname "${BASH_SOURCE[0]}")/camera-settings" || \
+          printf 'Some camera settings could not be applied.\n' >&2
         omarchy launch or focus 'obs' 'uwsm-app -- obs' 9>&- &
         exit 0
       fi
